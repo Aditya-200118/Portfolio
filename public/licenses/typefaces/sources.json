@@ -1,0 +1,66 @@
+[
+  {
+    "id": "unifraktur",
+    "family": "UnifrakturMaguntia",
+    "source": "https://fonts.googleapis.com/css2?family=UnifrakturMaguntia:wght@400&display=swap",
+    "file": "https://fonts.gstatic.com/s/unifrakturmaguntia/v22/WWXPlieVYwiGNomYU-ciRLRvEmK7oaVemGZMFABK1Q.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/unifrakturmaguntia/OFL.txt",
+    "bytes": 22372
+  },
+  {
+    "id": "rye",
+    "family": "Rye",
+    "source": "https://fonts.googleapis.com/css2?family=Rye:wght@400&display=swap",
+    "file": "https://fonts.gstatic.com/s/rye/v17/r05XGLJT86YzEZ7tfumh4g.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/rye/OFL.txt",
+    "bytes": 22880
+  },
+  {
+    "id": "grenze",
+    "family": "Grenze Gotisch",
+    "source": "https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400&display=swap",
+    "file": "https://fonts.gstatic.com/s/grenzegotisch/v20/Fh4hPjjqNDz1osh_jX9YfjudpBJBNV5y5wf_k1i5Lz9kd4qcQvGN_tie.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/grenzegotisch/OFL.txt",
+    "bytes": 16012
+  },
+  {
+    "id": "pirata",
+    "family": "Pirata One",
+    "source": "https://fonts.googleapis.com/css2?family=Pirata+One:wght@400&display=swap",
+    "file": "https://fonts.gstatic.com/s/pirataone/v23/I_urMpiDvgLdLh0fAtofhi-Orr3CZZ4.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/pirataone/OFL.txt",
+    "bytes": 8824
+  },
+  {
+    "id": "metal",
+    "family": "Metal Mania",
+    "source": "https://fonts.googleapis.com/css2?family=Metal+Mania:wght@400&display=swap",
+    "file": "https://fonts.gstatic.com/s/metalmania/v23/RWmMoKWb4e8kqMfBUdPFJdXFiaQoDmlr.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/metalmania/OFL.txt",
+    "bytes": 68844
+  },
+  {
+    "id": "amarante",
+    "family": "Amarante",
+    "source": "https://fonts.googleapis.com/css2?family=Amarante:wght@400&display=swap",
+    "file": "https://fonts.gstatic.com/s/amarante/v30/xMQXuF1KTa6EvGx9bp-wAXvimy-a.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/amarante/OFL.txt",
+    "bytes": 14448
+  },
+  {
+    "id": "germania",
+    "family": "Germania One",
+    "source": "https://fonts.googleapis.com/css2?family=Germania+One:wght@400&display=swap",
+    "file": "https://fonts.gstatic.com/s/germaniaone/v21/Fh4yPjrqIyv2ucM2qzBjeS3uywhPF6iqeg.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/germaniaone/OFL.txt",
+    "bytes": 9076
+  },
+  {
+    "id": "almendra",
+    "family": "Almendra",
+    "source": "https://fonts.googleapis.com/css2?family=Almendra:wght@400&display=swap",
+    "file": "https://fonts.gstatic.com/s/almendra/v28/H4ckBXKAlMnTn0CskxY9yL6SgK62.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/almendra/OFL.txt",
+    "bytes": 12208
+  }
+]

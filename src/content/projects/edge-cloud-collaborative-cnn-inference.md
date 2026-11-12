@@ -1,38 +1,34 @@
 ---
 title: Edge-Cloud Collaborative CNN Inference
-summary: Progressive device-cloud inference work centered on early exits, offloading boundaries, and communication-aware execution.
-category: Systems Research
-role: Graduate project
+summary: A SPINN-inspired prototype for early-exit and split inference across an edge device and a remote server.
+category: Systems project
+role: Research and implementation
 dateStart: 2025-09-01
 dateEnd: 2025-12-01
 featured: true
-order: 1
+order: 2
 stack:
   - PyTorch
   - CIFAR-10
-  - Optuna
-  - CNN profiling
+  - VGG
+  - LZ4
+  - GPU profiling
 highlights:
-  - Built SPINN-inspired early-exit inference for device-cloud execution.
-  - Profiled candidate split points using FLOPs, parameter counts, and transfer cost.
-  - Added compression-aware thinking to the execution pipeline.
+  - Implemented four multi-exit VGG models with confidence-based routing.
+  - Trained 72 configurations and profiled 2,322 split paths.
+  - Measured client and server latency, GPU power, and compressed activation size.
 ---
 
-## Overview
+## Question
 
-This project explored how a CNN can be split between a local device and a cloud endpoint without treating deployment as an afterthought. Instead of measuring only raw accuracy, the work looked at when to exit early, where to offload computation, and how communication cost changes the picture.
+Where should a convolutional network stop locally or move computation to a server when accuracy, latency, power, and communication all matter?
 
-## What I built
+## Implementation
 
-- Implemented a progressive inference pipeline in PyTorch inspired by SPINN-style execution.
-- Built VGG early-exit models with dynamic loss weighting and confidence-based routing.
-- Added profiling utilities for model splits, parameter counts, and compute cost so offloading decisions could be compared directly.
+I implemented an open-source, SPINN-inspired device-cloud inference prototype with four multi-exit VGG models. The system supports confidence-based early routing and automatically discovers candidate split points at ReLU layers.
 
-## Why it mattered
+I trained 72 CIFAR-10 configurations and built a GPU profiler that recorded 2,322 split-path measurements. The measurements cover client and server latency, GPU power, and LZ4-compressed activation size rather than reporting accuracy alone.
 
-The useful part of the project was not just the model itself, but the decision framework around it. It turned a classroom-style CNN exercise into a more realistic systems question: where should inference happen, and what trade-off is actually acceptable once communication enters the loop?
+## Result
 
-## Technical direction
-
-I also introduced communication-aware ideas such as activation compression, quantization, and pruning-oriented transfer assumptions. Those pieces made the work feel closer to practical edge deployment than a standard offline benchmark.
-
+The best VGG16 run reached 84.1% final-exit accuracy. More importantly, the project produced a measurement set for comparing early exits and offloading decisions under realistic compute and transfer costs.

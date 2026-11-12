@@ -8,16 +8,14 @@ import { sortProjects } from '../../lib/collections';
 const projects = sortProjects(await getCollection('projects'));
 ---
 
-<BaseLayout title="Projects" description="Selected projects by Aditya Bhargava across optimization, ML systems, and deployment work.">
+<BaseLayout title="Projects">
   <PageHero
     eyebrow="Projects"
-    title="Selected projects."
-    description="A focused set of work across zeroth-order optimization, model robustness, and practical ML systems."
+    title="Selected research and systems work."
+    description="Project notes centered on the question, the implementation, and what the measurements showed."
   />
 
-  <section class="project-grid">
-    {projects.map((project) => (
-      <ProjectCard project={project} compact />
-    ))}
-  </section>
+  <div class="project-list">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
 </BaseLayout>

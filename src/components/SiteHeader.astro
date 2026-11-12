@@ -1,44 +1,48 @@
 ---
 import { navigation, siteMeta } from '../data/site';
 import { buildPath } from '../lib/urls';
+import PencilMark from './PencilMark.astro';
+import PaperControls from './PaperControls.astro';
+import WeatherStrip from './WeatherStrip.astro';
+import '../styles/pencil-controls.css';
 
 const currentPath = Astro.url.pathname;
 const homePath = buildPath();
 
 function isActive(path: string) {
   const resolved = buildPath(path);
-  if (resolved === homePath) {
-    return currentPath === homePath;
-  }
-  return currentPath.startsWith(resolved);
+  return resolved === homePath ? currentPath === homePath : currentPath.startsWith(resolved);
 }
 ---
 
-<header class="site-header">
-  <a class="brand" href={homePath}>
-    <span class="brand-name">{siteMeta.title}</span>
-    <span class="brand-note">{siteMeta.roleLine}</span>
-  </a>
-
-  <div class="header-controls">
-    <nav class="site-nav" aria-label="Primary">
-      {navigation.map((item) => {
-        const active = isActive(item.href);
-        return (
-          <a
-            href={buildPath(item.href)}
-            aria-current={active ? 'page' : undefined}
-            class:list={{ active }}
-          >
-            {item.label}
-          </a>
-        );
-      })}
-    </nav>
-
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
-      <span class="theme-toggle__swatch" aria-hidden="true"></span>
-      <span class="theme-toggle__label" data-theme-label>Dark mode</span>
+<header class="site-header" data-masthead>
+  <div class="identity-row">
+    <a class="site-mark" href={homePath} aria-label={`${siteMeta.title}, home`}>{siteMeta.title}</a>
+    <div class="surface-controls">
+    <PaperControls />
+    <button class="theme-switch pencil-control" type="button" data-theme-toggle data-pencil-control aria-label="Use night theme">
+      <span data-control-label>night</span>
+      <PencilMark />
     </button>
+    </div>
   </div>
+  <button class="weather-today pencil-control" type="button" data-weather-today data-pencil-control aria-label="Today's weather and location settings" aria-expanded="false" aria-controls="weather-location-panel">
+    <span class="today-date" data-today-date>Today</span>
+    <span class="today-reading"><span data-today-icon></span><strong data-today-temperature>--</strong><span data-today-condition>Set location</span></span>
+    <span class="today-place" data-today-place>Local weather</span>
+    <PencilMark />
+  </button>
+  <nav class="site-nav" aria-label="Primary">
+    <a class="pencil-control" data-pencil-control href={homePath} aria-current={currentPath === homePath ? 'page' : undefined}>
+      <span>Home</span>
+      <PencilMark variant={1} />
+    </a>
+    {navigation.map((item, index) => (
+      <a class="pencil-control" data-pencil-control href={buildPath(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+        <span>{item.label}</span>
+        <PencilMark variant={index + 2} />
+      </a>
+    ))}
+  </nav>
+  <WeatherStrip />
 </header>

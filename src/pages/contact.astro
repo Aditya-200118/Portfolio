@@ -4,24 +4,21 @@ import PageHero from '../components/PageHero.astro';
 import { contactLinks } from '../data/profile';
 ---
 
-<BaseLayout title="Contact" description="Contact and profile links for Aditya Bhargava.">
+<BaseLayout title="Contact">
   <PageHero
     eyebrow="Contact"
-    title="Direct links."
-    description="The essentials only: email, profile links, and the repository that powers this site."
+    title="The simplest way to reach me is by email."
+    description="For research, engineering, and collaboration conversations, use any of the links below."
   />
 
-  <section class="contact-grid">
-    {contactLinks.map((item) => (
-      <article class="contact-card">
-        <p class="contact-label">{item.label}</p>
-        <p class="contact-value">
-          <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-            {item.value}
-          </a>
-        </p>
-      </article>
+  <div class="contact-list">
+    {contactLinks.map((link) => (
+      <div class="contact-row">
+        <p class="row-label">{link.label}</p>
+        <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>
+          {link.value}
+        </a>
+      </div>
     ))}
-  </section>
+  </div>
 </BaseLayout>
-

@@ -6,34 +6,29 @@ import PageHero from '../../components/PageHero.astro';
 import { sortBlog } from '../../lib/collections';
 import { buildPath } from '../../lib/urls';
 
-const posts = sortBlog(await getCollection('blog', ({ data }) => !data.draft));
+const posts = sortBlog((await getCollection('blog')).filter((entry) => !entry.data.draft));
 ---
 
-<BaseLayout title="Blog" description="Writing and notes by Aditya Bhargava.">
+<BaseLayout title="Notes">
   <PageHero
-    eyebrow="Blog"
-    title="Writing archive."
-    description="Notes on experiments, infrastructure decisions, and research work."
+    eyebrow="Notes"
+    title="Technical notes and longer explanations."
+    description="Writing about experiments, implementation details, and lessons that are easier to understand when written down."
   />
 
-  {
-    posts.length === 0 ? (
-      <EmptyState
-        title="Archive is empty"
-        body="Published notes will appear here."
-      />
-    ) : (
-      <section class="timeline">
-        {posts.map((post) => (
-          <article class="timeline-item">
-            <p class="eyebrow">{post.data.pubDate.toLocaleDateString('en-US')}</p>
-            <h2 class="detail-title">
-              <a href={buildPath(`blog/${post.id}/`)}>{post.data.title}</a>
-            </h2>
-            <p class="timeline-summary">{post.data.description}</p>
-          </article>
-        ))}
-      </section>
-    )
-  }
+  {posts.length === 0 ? (
+    <EmptyState title="No published notes yet." body="This section is reserved for finished technical writing rather than placeholder posts." />
+  ) : (
+    <div class="project-list">
+      {posts.map((post) => (
+        <article class="note-row">
+          <p class="row-date">{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</p>
+          <div>
+            <h2><a href={buildPath(`blog/${post.id}/`)}>{post.data.title}</a></h2>
+            <p class="row-copy">{post.data.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
 </BaseLayout>

@@ -1,0 +1,65 @@
+---
+import { paperMaterials } from '../data/paper-materials';
+import PencilMark from './PencilMark.astro';
+import '../styles/paper-controls.css';
+import { typefaces } from '../data/typefaces';
+---
+
+<div class="paper-controls" data-paper-controls hidden>
+  <button type="button" class="paper-switch pencil-control" data-paper-toggle data-pencil-control aria-expanded="false" aria-controls="paper-settings" aria-label="Appearance settings">
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 2.5h8l4 4v11H4zM12 2.5V7h4M7 10h6M7 13h4" /></svg>
+    <span>appearance</span>
+    <PencilMark variant={2} />
+  </button>
+  <div class="paper-settings" id="paper-settings" hidden>
+    <div class="appearance-heading"><strong>Appearance</strong><button type="button" data-appearance-close aria-label="Close appearance settings">×</button></div>
+    <fieldset class="appearance-type">
+      <legend>Type</legend>
+      <label class="setting-select">Typeface
+        <select data-appearance="typeface">{typefaces.map(face => <option value={face.id}>{face.name}</option>)}</select>
+      </label>
+      <label class="setting-check pencil-control" data-pencil-control><input type="checkbox" data-appearance="readable" /> Readable paragraphs<PencilMark /></label>
+      <p class="setting-note" data-type-status>Libre Caslon Text. The original, readable default.</p>
+      <p class="setting-note">Eight licensed alternatives to the vintage specimens, not the original historical fonts.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Paper texture</legend>
+      {paperMaterials.map((material) => (
+        <label class="paper-option pencil-control" data-pencil-control>
+          <input type="radio" name="paper-material" value={material.id} checked={material.id === 'soft-folds'} />
+          <span>{material.label}</span>
+          <PencilMark variant={1} />
+        </label>
+      ))}
+    </fieldset>
+    <fieldset class="appearance-pencil">
+      <legend>Pencil</legend>
+      <div class="setting-pair">
+        <label class="setting-select">Grade<select data-appearance="pencil"><option>2H</option><option selected>HB</option><option>2B</option><option>4B</option></select></label>
+        <label class="setting-select">Pressure<select data-appearance="pressure"><option value="light">Light</option><option value="normal" selected>Normal</option><option value="firm">Firm</option></select></label>
+      </div>
+      <label class="setting-check pencil-control" data-pencil-control><input type="checkbox" data-appearance="underlines" /> Underline controls<PencilMark /></label>
+    </fieldset>
+    <fieldset>
+      <legend>Display &amp; movement</legend>
+      <label class="setting-select">Weather display<select data-forecast-display><option value="paper">Paper</option><option value="amber">Amber</option><option value="phosphor">Phosphor</option></select></label>
+      <label class="setting-check pencil-control" data-pencil-control><input type="checkbox" data-appearance="turns" checked /> Corner page turns<PencilMark /></label>
+      <label class="setting-check pencil-control" data-pencil-control><input type="checkbox" data-appearance="printing" checked /> First-visit printing<PencilMark /></label>
+      <label class="setting-check pencil-control" data-pencil-control><input type="checkbox" data-appearance="effects" checked /> Ambient movement<PencilMark /></label>
+      <button type="button" class="paper-reset" data-print-replay>Replay printing</button>
+    </fieldset>
+    <label class="paper-wear-option pencil-control" data-pencil-control>
+      <input type="checkbox" data-wear-enabled checked />
+      <span>Wear with browsing</span>
+      <PencilMark variant={3} />
+    </label>
+    <div class="paper-reset-row">
+      <span data-wear-label>Fresh sheet</span>
+      <button class="paper-reset pencil-control" type="button" data-paper-reset data-pencil-control>
+        Fresh sheet
+        <PencilMark variant={3} />
+      </button>
+    </div>
+    <p class="paper-status" data-paper-status role="status" aria-live="polite"></p>
+  </div>
+</div>

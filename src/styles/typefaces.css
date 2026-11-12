@@ -1,0 +1,21 @@
+@font-face { font-family: 'UnifrakturMaguntia'; src: url('../assets/fonts/vintage/unifraktur.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Rye'; src: url('../assets/fonts/vintage/rye.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Grenze Gotisch'; src: url('../assets/fonts/vintage/grenze.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Pirata One'; src: url('../assets/fonts/vintage/pirata.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Metal Mania'; src: url('../assets/fonts/vintage/metal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Amarante'; src: url('../assets/fonts/vintage/amarante.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Germania One'; src: url('../assets/fonts/vintage/germania.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Almendra'; src: url('../assets/fonts/vintage/almendra.woff2') format('woff2'); font-display: swap; }
+:root { --reading-font: 'Libre Caslon Text', 'Iowan Old Style', Georgia, serif; }
+[data-typeface='unifraktur'] { --book: 'UnifrakturMaguntia', var(--reading-font); }
+[data-typeface='rye'] { --book: 'Rye', var(--reading-font); }
+[data-typeface='grenze'] { --book: 'Grenze Gotisch', var(--reading-font); }
+[data-typeface='pirata'] { --book: 'Pirata One', var(--reading-font); }
+[data-typeface='metal'] { --book: 'Metal Mania', var(--reading-font); }
+[data-typeface='amarante'] { --book: 'Amarante', var(--reading-font); }
+[data-typeface='germania'] { --book: 'Germania One', var(--reading-font); }
+[data-typeface='almendra'] { --book: 'Almendra', var(--reading-font); }
+html:not([data-typeface='default']) :is(h1,h2,h3,.site-mark) { font-family: var(--book); font-weight: 400; letter-spacing: 0; }
+html[data-readable='true'] .site-main :is(p,li,dd,blockquote) { font-family: var(--reading-font); }
+.site-main :is(code,pre), .weather-strip, .weather-today { font-family: var(--mono); }
+.paper-settings { font-family: var(--mono); }

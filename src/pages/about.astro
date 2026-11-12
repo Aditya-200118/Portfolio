@@ -1,75 +1,57 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import TimelineCarousel from '../components/TimelineCarousel.astro';
-import { certifications, education, experience, intro, skillGroups } from '../data/profile';
+import { education, homeQuote, skillGroups } from '../data/profile';
+import { buildPath } from '../lib/urls';
 ---
 
-<BaseLayout title="About" description="Background, education, research, and working focus for Aditya Bhargava.">
+<BaseLayout title="About">
   <PageHero
     eyebrow="About"
-    title="Research-minded systems work."
-    description={intro}
-  />
+    title="A researcher who likes building the tools behind the result."
+    description="I work between machine learning research and software engineering, with an emphasis on experiments that can be understood, repeated, and compared."
+  >
+    <a slot="actions" href={buildPath('work/')}>Experience</a>
+    <a slot="actions" href={buildPath('projects/')}>Projects</a>
+  </PageHero>
 
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Education</p>
-        <h2 class="section-title">Academic foundation</h2>
-      </div>
-    </div>
-    <div class="education-grid">
-      {education.map((item) => (
-        <article class="education-card">
-          <h3>{item.school}</h3>
-          <p class="education-meta">
-            {item.degree} · {item.location} · {item.dates}
-          </p>
-          <p>{item.detail}</p>
-        </article>
-      ))}
-    </div>
+  <div class="about-copy">
+    <p>
+      I recently completed an M.S. in Computer Science at the University of Georgia. My research has covered
+      zeroth-order optimization for language and vision models, while my engineering work has focused on the
+      training, search, logging, and debugging systems needed to make those experiments reliable.
+    </p>
+    <p>
+      I am most interested in problems where model behavior and systems constraints meet: forward-only
+      fine-tuning, efficient evaluation, model compression, and workflows that remain useful after the first run.
+    </p>
+  </div>
+
+  <section class="section" aria-labelledby="education-title">
+    <div class="section-heading"><h2 id="education-title">Education</h2></div>
+    {education.map((item) => (
+      <article class="education-row">
+        <p class="education-meta">{item.dates}<br />{item.location}</p>
+        <div>
+          <h2>{item.school}</h2>
+          <p>{item.degree}</p>
+          <p class="education-copy">{item.detail}</p>
+        </div>
+      </article>
+    ))}
   </section>
 
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Experience</p>
-        <h2 class="section-title">Research and professional timeline</h2>
-      </div>
-    </div>
-    <TimelineCarousel items={experience} />
+  <section class="section" aria-labelledby="skills-title">
+    <div class="section-heading"><h2 id="skills-title">Tools and methods</h2></div>
+    {skillGroups.map((group) => (
+      <article class="skill-row">
+        <h2>{group.label}</h2>
+        <p>{group.items.join(' / ')}</p>
+      </article>
+    ))}
   </section>
 
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Skills</p>
-        <h2 class="section-title">Tools and domains</h2>
-      </div>
-    </div>
-    <div class="skill-stack">
-      {skillGroups.map((group) => (
-        <article class="skill-row">
-          <h3>{group.label}</h3>
-          <p>{group.items.join(' · ')}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Certifications</p>
-        <h2 class="section-title">Additional credentials</h2>
-      </div>
-    </div>
-    <ul class="cert-list">
-      {certifications.map((item) => (
-        <li>{item}</li>
-      ))}
-    </ul>
-  </section>
+  <blockquote class="quote-block">
+    <p>{homeQuote}</p>
+  </blockquote>
 </BaseLayout>

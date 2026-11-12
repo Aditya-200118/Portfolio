@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { experience } from '../data/profile';
+import { buildPath } from '../lib/urls';
+---
+
+<BaseLayout title="Work">
+  <PageHero
+    eyebrow="Experience"
+    title="Research and engineering work."
+    description="A chronological record of my graduate research and software engineering experience."
+  >
+    <a slot="actions" href={buildPath('projects/')}>Related projects</a>
+  </PageHero>
+
+  <section class="timeline" aria-label="Work experience">
+    {experience.map((item) => (
+      <article class="timeline-entry">
+        <p class="timeline-date">{item.dates}</p>
+        <div>
+          <h2>{item.title}</h2>
+          <p class="timeline-org">{item.org} / {item.location}</p>
+          <p class="timeline-summary">{item.summary}</p>
+          <ul class="timeline-points">
+            {item.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

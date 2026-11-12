@@ -1,0 +1,15 @@
+---
+import '../styles/paper.css';
+import { paperMaterials } from '../data/paper-materials';
+import WetPaper from './WetPaper.astro';
+---
+
+<div class="paper-surface" data-paper-surface aria-hidden="true" style={paperMaterials.map((item) => `--${item.id}-paper: url('${item.paper}'); --${item.id}-night: url('${item.night}')`).join(';')}>
+  <div class="paper-surface__grain" data-paper-material-layer></div>
+  <div class="paper-surface__dots"></div>
+  <div class="paper-wear" data-paper-wear>
+    <svg class="paper-wear__edge paper-wear__edge--left" viewBox="0 0 120 180" preserveAspectRatio="none" data-wear-edge="left"></svg>
+    <svg class="paper-wear__edge paper-wear__edge--right" viewBox="0 0 120 180" preserveAspectRatio="none" data-wear-edge="right"></svg>
+  </div>
+  <WetPaper />
+</div>

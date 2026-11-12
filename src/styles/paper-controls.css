@@ -1,0 +1,52 @@
+.surface-controls { position: relative; z-index: 2; display: flex; align-items: center; gap: 0.65rem; }
+.paper-controls { position: relative; }
+.paper-controls[hidden], .paper-settings[hidden] { display: none; }
+.paper-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.25rem 0.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.paper-switch:hover, .paper-switch[aria-expanded='true'] { color: var(--ink); }
+.paper-settings {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  right: 0;
+  width: 270px;
+  max-width: calc(100vw - 2rem);
+  padding: 1rem 1.2rem;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  box-shadow: 1px 5px 15px rgb(0 0 0 / 0.09);
+  font-size: 0.76rem;
+}
+.paper-settings fieldset { padding: 0; margin: 0; border: 0; }
+.paper-settings legend { margin-bottom: 0.4rem; font-weight: 700; }
+.paper-option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  width: fit-content;
+  cursor: pointer;
+}
+.paper-settings input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.paper-wear-option { display: flex; gap: 0.7rem; align-items: center; padding-top: 0.8rem; margin-top: 0.6rem; border-top: 1px solid var(--line); min-height: 44px; cursor: pointer; }
+.paper-reset-row { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; color: var(--ink-faint); font-size: 0.65rem; }
+.paper-reset { min-height: 44px; padding: 0; border: 0; background: transparent; font-size: 0.7rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--ink-soft); }
+.identity-row .paper-status { display: block; margin: 0; text-align: left; font-size: 0.65rem; color: var(--ink-soft); }
+.identity-row .paper-status:empty { display: none; }
+@media (max-width: 460px) {
+  .surface-controls { gap: 0.45rem; }
+  .paper-switch { padding-inline: 0.1rem; }
+  .paper-switch > span { display: none; }
+  .paper-switch { min-width: 32px; justify-content: center; }
+  .paper-settings { right: -85px; }
+}
+@media print { .surface-controls { display: none; } }

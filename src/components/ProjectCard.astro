@@ -8,23 +8,17 @@ interface Props {
   compact?: boolean;
 }
 
-const { project, compact = false } = Astro.props;
+const { project } = Astro.props;
 ---
 
-<article class:list={['project-card', { compact }]}>
-  <div class="project-meta-row">
-    <p class="project-category">{project.data.category}</p>
-    <p class="project-dates">{formatDateRange(project.data.dateStart, project.data.dateEnd)}</p>
+<article class="project-row">
+  <p class="row-date">{formatDateRange(project.data.dateStart, project.data.dateEnd)}</p>
+  <div>
+    <p class="row-meta">{project.data.category}</p>
+    <h2><a href={buildPath(`projects/${project.id}/`)}>{project.data.title}</a></h2>
+    <p>{project.data.summary}</p>
+    <ul class="plain-tags" aria-label="Tools used">
+      {project.data.stack.map((item) => <li>{item}</li>)}
+    </ul>
   </div>
-  <h2>
-    <a href={buildPath(`projects/${project.id}/`)}>{project.data.title}</a>
-  </h2>
-  <p class="project-summary">{project.data.summary}</p>
-  <p class="project-role">{project.data.role}</p>
-  <ul class="tag-list" aria-label={`${project.data.title} technology stack`}>
-    {project.data.stack.map((tag) => (
-      <li>{tag}</li>
-    ))}
-  </ul>
 </article>
-

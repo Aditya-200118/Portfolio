@@ -5,33 +5,31 @@ import EmptyState from '../../components/EmptyState.astro';
 import PageHero from '../../components/PageHero.astro';
 import { buildPath } from '../../lib/urls';
 
-const entries = await getCollection('photography', ({ data }) => !data.draft);
+const entries = (await getCollection('photography'))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => (b.data.capturedAt?.getTime() ?? 0) - (a.data.capturedAt?.getTime() ?? 0));
 ---
 
-<BaseLayout title="Photography" description="Photography archive for Aditya Bhargava.">
+<BaseLayout title="Photography">
   <PageHero
     eyebrow="Photography"
-    title="Visual work."
-    description="A separate place for images and visual notes, without forcing them into the engineering pages."
+    title="Photographs, grouped as small visual essays."
+    description="A separate space for images and the observations that belong with them."
   />
 
-  {
-    entries.length === 0 ? (
-      <EmptyState
-        title="Archive is empty"
-        body="Published photographs will appear here."
-      />
-    ) : (
-      <section class="timeline">
-        {entries.map((entry) => (
-          <article class="timeline-item">
-            <h2 class="detail-title">
-              <a href={buildPath(`photography/${entry.id}/`)}>{entry.data.title}</a>
-            </h2>
-            <p class="timeline-summary">{entry.data.description}</p>
-          </article>
-        ))}
-      </section>
-    )
-  }
+  {entries.length === 0 ? (
+    <EmptyState title="No public sets yet." body="Photography remains separate from the project archive and technical notes." />
+  ) : (
+    <div class="project-list">
+      {entries.map((entry) => (
+        <article class="photo-row">
+          <p class="row-date">{entry.data.capturedAt?.getFullYear() ?? ''}</p>
+          <div>
+            <h2><a href={buildPath(`photography/${entry.id}/`)}>{entry.data.title}</a></h2>
+            <p class="row-copy">{entry.data.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
 </BaseLayout>

@@ -1,0 +1,79 @@
+---
+import PencilMark from './PencilMark.astro';
+import '../styles/weather.css';
+---
+
+<section class="weather-strip" aria-labelledby="weather-title" data-weather-strip>
+  <div class="weather-dateline">
+    <time data-viewer-date></time>
+    <span><time data-viewer-time></time> <span data-viewer-zone></span></span>
+  </div>
+  <div class="weather-heading">
+    <h2 id="weather-title">Weather</h2>
+    <span class="weather-place" data-weather-place>Your local forecast</span>
+    <button type="button" class="weather-link pencil-control" data-location-toggle data-pencil-control aria-expanded="false" aria-controls="weather-location-panel"><span data-location-label>Set location</span><PencilMark /></button>
+    <button type="button" class="weather-unit" data-weather-unit aria-label="Switch to Fahrenheit">°C / °F</button>
+  </div>
+  <div class="weather-location-panel" id="weather-location-panel" hidden>
+    <p>Choose a city, or allow an approximate location. Open-Meteo receives the city query or rounded coordinates to provide weather. Your choice is kept only in this tab session.</p>
+    <div class="weather-location-actions">
+      <button class="weather-button pencil-control" type="button" data-geolocate data-pencil-control>Use my location<PencilMark /></button>
+      <form data-city-form>
+        <label for="weather-city" class="weather-sr-only">City or postal code</label>
+        <input id="weather-city" type="search" placeholder="City or postal code" minlength="2" maxlength="80" autocomplete="off" required />
+        <button class="weather-button" type="submit">Search</button>
+      </form>
+    </div>
+    <ul class="weather-city-results" data-city-results aria-label="Matching locations"></ul>
+    <button class="weather-link" type="button" data-clear-location>Clear location</button>
+  </div>
+  <p class="weather-message" data-weather-message role="status">Choose a location to see the forecast.</p>
+  <div class="weather-report">
+    <div class="weather-current">
+      <span class="weather-label">Now</span>
+      <div class="weather-current-value"><span data-current-icon></span><strong data-current-temperature>--</strong></div>
+      <span data-current-condition>Not set</span>
+      <span class="weather-rate" data-current-rain></span>
+    </div>
+    <div class="weather-week-scroll" tabindex="0" role="region" aria-label="Seven-day forecast. Scroll horizontally to see all days.">
+      <ol class="weather-week">
+        {Array.from({ length: 7 }, (_, index) => (
+          <li data-forecast-day={index}>
+            <time data-day-name>Day {index + 1}</time>
+            <span class="forecast-symbol" data-day-icon></span>
+            <span class="forecast-condition" data-day-condition>--</span>
+            <span class="forecast-temperatures"><strong data-day-high>--</strong><span data-day-low>--</span></span>
+            <span class="forecast-chance" data-day-chance title="Maximum daily probability of precipitation">--% precip.</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <div class="weather-footnote">
+    <span>7-day outlook · High / low · <abbr title="Maximum daily probability of precipitation">Precip.</abbr></span>
+    <span data-weather-updated>Waiting for location</span>
+    <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+    <button class="weather-link" type="button" data-weather-refresh hidden>Refresh</button>
+  </div>
+  <div class="weather-effects-controls">
+    <label><input type="checkbox" data-wet-enabled checked /> Weather on paper</label>
+    <button class="weather-link" type="button" data-dry-paper>Dry sheet</button>
+    <span class="weather-effect-status" data-effect-status></span>
+    {import.meta.env.DEV && <details class="weather-preview-controls">
+      <summary>Preview effects</summary>
+      <div>
+        <span>Preview only; forecast unchanged. Absorption is 4× faster.</span>
+        <label>Paper conditions
+          <select data-weather-preview>
+            <option value="live">Local weather</option>
+            <option value="drizzle">Drizzle</option>
+            <option value="rain">Rain</option>
+            <option value="storm">Thunderstorm</option>
+          </select>
+        </label>
+        <button class="weather-button" type="button" data-merge-preview>Two-drop merge</button>
+      </div>
+    </details>}
+  </div>
+  <noscript><p>Enable JavaScript for the local clock and weather. The portfolio still works without it.</p></noscript>
+</section>

@@ -1,38 +1,31 @@
 ---
-title: RDNet Robustness and Quantization Study
-summary: Efficient deployment study focused on accuracy retention, adversarial robustness, and INT8 model compression.
-category: Model Evaluation
-role: Graduate project
+title: RDNet Fine-Tuning and INT8 Quantization
+summary: A model evaluation study combining CIFAR-10 fine-tuning, ONNX Runtime quantization, and robustness benchmarks.
+category: Model evaluation
+role: Research and implementation
 dateStart: 2025-03-01
 dateEnd: 2025-05-01
 featured: true
-order: 2
+order: 3
 stack:
   - PyTorch
   - ONNX Runtime
   - CIFAR-10
   - Foolbox
 highlights:
-  - Transfer-learned RDNet-Tiny to 93.86 percent CIFAR-10 accuracy.
+  - Fine-tuned RDNet-Tiny to 93.86 percent CIFAR-10 accuracy.
   - Reduced model size from 87.19 MB to 24.56 MB with INT8 quantization.
-  - Evaluated robustness under FGSM, LinfPGD, L2PGD, and DeepFool.
+  - Benchmarked FP32 and INT8 behavior across four attack families.
 ---
 
-## Overview
+## Question
 
-This project focused on a question that shows up constantly in practical ML work: how much efficiency can be gained before the model meaningfully degrades in ways that matter?
+How much model size can be removed through post-training quantization while preserving useful accuracy, and what changes become visible under adversarial evaluation?
 
-## What I built
+## Implementation
 
-- Fine-tuned an ImageNet-pretrained RDNet-Tiny on CIFAR-10.
-- Exported and quantized the model with ONNX Runtime INT8.
-- Benchmarked model size, inference behavior, and adversarial sensitivity together instead of treating them as separate concerns.
+I fine-tuned an ImageNet-1K-pretrained RDNet-Tiny on CIFAR-10, exported the trained model, and applied ONNX Runtime INT8 quantization. The evaluation compared FP32 and INT8 models across accuracy, model size, speed, and four attack families.
 
-## What the results showed
+## Result
 
-The main takeaway was that compression is only a useful win if it is evaluated alongside post-compression behavior. The project therefore treated deployment as a multi-objective trade-off involving memory footprint, latency, clean accuracy, and robustness.
-
-## Why it belongs here
-
-This work fits the portfolio because it sits at the boundary between model research and engineering judgment. It was not just a training exercise; it was an evaluation pipeline for deciding whether a smaller model still behaves well enough to ship.
-
+The fine-tuned FP32 model reached 93.86% CIFAR-10 accuracy. INT8 quantization reduced its size from 87.19 MB to 24.56 MB while retaining 91.93% accuracy. The accompanying robustness benchmark documented how the compressed and original models behaved beyond clean test accuracy.

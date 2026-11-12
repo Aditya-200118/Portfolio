@@ -7,6 +7,9 @@ export default defineConfig({
   base: '/Portfolio',
   output: 'static',
   trailingSlash: 'always',
+  cacheDir: './cache/astro',
+  vite: { cacheDir: './cache/vite' },
+  devToolbar: { enabled: false },
   integrations: [mdx(), sitemap()],
 });
 

@@ -1,0 +1,73 @@
+@property --sky-alpha {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.constellation-field {
+  --sky-edge: max(0px, calc((100% - var(--frame)) / 2 - 24px));
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+  mask-image: linear-gradient(90deg,
+    #000 0 var(--sky-edge),
+    transparent calc(var(--sky-edge) + 7vw) calc(100% - var(--sky-edge) - 7vw),
+    #000 calc(100% - var(--sky-edge)) 100%);
+}
+
+html[data-client-ready] .constellation-field:not([data-running]) { visibility: hidden; }
+
+.constellation {
+  position: absolute;
+  left: var(--sky-x, 11vw);
+  top: var(--sky-y, 21vh);
+  width: var(--sky-size, 160px);
+  height: auto;
+  display: none;
+  overflow: visible;
+  translate: -50% -50%;
+  rotate: var(--sky-rotation, -8deg);
+  opacity: calc(var(--sky-strength) * var(--sky-alpha, 1));
+}
+
+.constellation[data-slot] { display: block; }
+.constellation[data-slot='1'] { --sky-x: 91vw; --sky-y: 54vh; --sky-size: 145px; --sky-rotation: 7deg; }
+.constellation[data-slot='2'] { --sky-x: 14vw; --sky-y: 84vh; --sky-size: 180px; --sky-rotation: -4deg; }
+
+.constellation__lines path {
+  fill: none;
+  stroke: var(--sky-line);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 2px var(--sky-glow));
+}
+
+.constellation__stars circle {
+  fill: var(--sky-star);
+  filter: drop-shadow(0 0 2px var(--sky-glow));
+}
+
+.constellation__label {
+  fill: var(--sky-figure);
+  font-family: var(--mono);
+  font-size: 6.3px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+@media (max-width: 1079px) {
+  .constellation { opacity: calc(var(--sky-strength) * var(--sky-alpha, 1) * 0.68); }
+  .constellation[data-slot='2'], .constellation__label { display: none; }
+}
+
+@media print {
+  .constellation-field { display: none; }
+}

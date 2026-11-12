@@ -1,0 +1,90 @@
+.pencil-control {
+  position: relative;
+  isolation: isolate;
+  transform-origin: 50% 60%;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 520ms cubic-bezier(0.2, 1.55, 0.35, 1),
+    color 150ms ease, border-color 150ms ease;
+}
+
+.pencil-control:active {
+  transform: translateY(1px) scale(0.94, 0.89);
+  transition-duration: 65ms;
+  transition-timing-function: ease-out;
+}
+
+.pencil-mark {
+  position: absolute;
+  inset: -5px -9px;
+  z-index: -1;
+  width: calc(100% + 18px);
+  height: calc(100% + 10px);
+  overflow: visible;
+  fill: none;
+  color: var(--pencil-ink, var(--ink));
+  opacity: 0;
+  pointer-events: none;
+  --groove-shadow: rgb(76 65 47 / 0.28);
+  --groove-rim: rgb(255 255 248 / 0.85);
+}
+
+html[data-theme='night'] .pencil-mark {
+  --groove-shadow: rgb(0 0 0 / 0.7);
+  --groove-rim: rgb(160 175 178 / 0.25);
+}
+
+.pencil-control[data-pencil-drawing] .pencil-mark {
+  opacity: 1;
+}
+
+.pencil-mark path {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.pencil-mark__stroke {
+  stroke-width: 1.65px;
+  opacity: 0.9;
+}
+
+.pencil-mark__grain {
+  stroke-width: 0.75px;
+  opacity: 0.48;
+}
+
+.pencil-mark .pencil-mark__groove { stroke: var(--groove-shadow); stroke-width: 2.2px; }
+.pencil-mark .pencil-mark__rim { stroke: var(--groove-rim); stroke-width: 1.8px; }
+.pencil-control[data-pencil-impressed] .pencil-mark { opacity: 1; }
+.pencil-control[data-pencil-impressed] .pencil-mark path { stroke-dashoffset: 0; }
+.pencil-control[data-pencil-impressed] .pencil-mark__pigment { opacity: 0; }
+.pencil-control[data-pencil-impressed] .pencil-mark__impression { opacity: 0.2; }
+
+.theme-switch[aria-busy='true'] {
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pencil-control,
+  .pencil-control:active {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .pencil-mark {
+    color: ButtonText;
+  }
+  .pencil-mark__pigment { filter: none; }
+  .pencil-mark__impression { display: none; }
+}
+
+@media print {
+  .pencil-mark {
+    display: none;
+  }
+}

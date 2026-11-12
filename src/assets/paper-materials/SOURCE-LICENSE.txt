@@ -1,0 +1,28 @@
+Paper backgrounds integrated into Aditya Bhargava's personal portfolio.
+
+Source materials by TextureLabs:
+https://texturelabs.org/textures/paper_182/
+https://texturelabs.org/textures/paper_185/
+https://texturelabs.org/textures/paper_290/
+https://texturelabs.org/textures/paper_235/
+
+Terms checked on November 12, 2026:
+https://texturelabs.org/terms/
+
+These materials are not CC0. TextureLabs retains ownership. Its terms permit
+incorporation into finished websites and other designs, but prohibit sharing
+or redistributing the original materials as resources or design templates.
+
+Only the cropped and toned website derivatives are included here. They are not
+licensed as a reusable texture pack or design template. The repository's MIT
+licence does not grant rights to these third-party materials. Do not extract,
+redistribute, or relicense them as standalone resources. Obtain source materials
+directly from TextureLabs under its own terms.
+
+The displayed textures are cropped and toned derivatives of the source
+materials. No AI-generated image assets or live 3D rendering are used.
+Original downloads remain under the portfolio/cache/paper-samples/sources
+folder rather than in the served page.
+
+Libre Caslon Text font files retain their SIL Open Font License in
+src/assets/fonts/OFL.txt and public/licenses/libre-caslon.txt.

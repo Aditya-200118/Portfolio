@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
+    "prebuild": "npm test",
     "build": "astro build",
+    "postbuild": "node scripts/verify-publish.mjs",
+    "test": "node scripts/test-paper.mjs && node scripts/test-weather.mjs && node scripts/test-wet-drops.mjs && node scripts/test-newspaper.mjs && node scripts/test-drop-physics.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

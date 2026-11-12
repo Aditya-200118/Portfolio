@@ -1,0 +1,32 @@
+---
+import constellations from '../data/sky.json';
+import '../styles/constellations.css';
+const opening = ['Cyg', 'And', 'Cap'];
+---
+
+<div class="constellation-field" data-constellation-field aria-hidden="true">
+  {constellations.map((item) => (
+    <svg
+      class="constellation"
+      data-constellation
+      data-name={item.name}
+      data-slot={opening.includes(item.id) ? opening.indexOf(item.id) : undefined}
+      viewBox="0 0 180 150"
+      role="presentation"
+    >
+      <g class="constellation__lines">
+        {item.paths.map((path) => <path d={path} pathLength="1" />)}
+      </g>
+      <g class="constellation__stars">
+        {item.stars.map(([cx, cy, radius]) => <circle cx={cx} cy={cy} r={radius} />)}
+      </g>
+      <text class="constellation__label" x="90" y="145" text-anchor="middle">{item.name}</text>
+    </svg>
+  ))}
+</div>
+
+<script>
+  import { startConstellationScene } from '../lib/constellation-scene';
+  const field = document.querySelector<HTMLElement>('[data-constellation-field]');
+  if (field) startConstellationScene(field);
+</script>

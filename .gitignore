@@ -1,6 +1,53 @@
+# Dependencies
 node_modules/
+
+# Astro output and generated types/cache
 dist/
 .astro/
-.DS_Store
 
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test, audit, and browser artifacts
+.playwright-cli/
+playwright-report/
+test-results/
+.lighthouseci/
+audit-artifacts/
+coverage/
+
+# Tool and bundler caches
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+.eslintcache
+.stylelintcache
+
+# Local OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local media scratch files
 1080x1920.mp4
+*.tmp.mp4
+*.tmp.mov
+*.tmp.webm
+
+# Repo-local Codex/tool cache
+cache/

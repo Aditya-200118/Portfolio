@@ -1,15 +1,17 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
 import { formatDateRange } from '../../lib/format';
 import { buildPath } from '../../lib/urls';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
-  return projects.map((project) => ({
-    params: { slug: project.id },
-    props: { project },
-  }));
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
 }
 
 const { project } = Astro.props;
@@ -17,42 +19,21 @@ const { Content } = await render(project);
 ---
 
 <BaseLayout title={project.data.title} description={project.data.summary}>
-  <section class="page-hero">
-    <div class="detail-topline">
-      <p class="eyebrow">{project.data.category}</p>
-      <a href={buildPath('projects/')}>Back to projects</a>
+  <div class="project-detail">
+    <div class="project-detail__main">
+      <PageHero eyebrow={project.data.category} title={project.data.title} description={project.data.summary}>
+        <a slot="actions" href={buildPath('projects/')}>Back to projects</a>
+      </PageHero>
+      <article class="prose">
+        <Content />
+      </article>
     </div>
-    <h1>{project.data.title}</h1>
-    <p class="lede">{project.data.summary}</p>
-  </section>
-
-  <section class="detail-layout">
-    <article class="detail-main prose">
-      <Content />
-    </article>
-
-    <aside class="detail-sidebar">
-      <dl class="meta-list">
-        <div>
-          <dt class="meta-label">Role</dt>
-          <dd class="meta-value">{project.data.role}</dd>
-        </div>
-        <div>
-          <dt class="meta-label">Dates</dt>
-          <dd class="meta-value">{formatDateRange(project.data.dateStart, project.data.dateEnd)}</dd>
-        </div>
-        <div>
-          <dt class="meta-label">Stack</dt>
-          <dd class="meta-value">
-            <ul class="tag-list">
-              {project.data.stack.map((tag) => (
-                <li>{tag}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
+    <aside class="project-detail__side" aria-label="Project details">
+      <dl class="detail-list">
+        <div><dt>Period</dt><dd>{formatDateRange(project.data.dateStart, project.data.dateEnd)}</dd></div>
+        <div><dt>Role</dt><dd>{project.data.role}</dd></div>
+        <div><dt>Tools</dt><dd>{project.data.stack.join(' / ')}</dd></div>
       </dl>
     </aside>
-  </section>
+  </div>
 </BaseLayout>
-

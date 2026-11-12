@@ -1,0 +1,63 @@
+.paper-surface {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: var(--paper);
+  contain: strict;
+  --surface-image: var(--soft-folds-paper);
+  --fibre: #fff8e9;
+  --tear-shadow: #665b49;
+  --tear-depth: #a99b85;
+}
+
+html[data-theme='night'] .paper-surface {
+  --surface-image: var(--soft-folds-night);
+  --fibre: #586266;
+  --tear-shadow: #020708;
+  --tear-depth: #030b0f;
+}
+html[data-paper='newsprint'] .paper-surface { --surface-image: var(--newsprint-paper); }
+html[data-paper='textured-paper'] .paper-surface { --surface-image: var(--textured-paper-paper); }
+html[data-paper='newsprint'][data-theme='night'] .paper-surface { --surface-image: var(--newsprint-night); }
+html[data-paper='textured-paper'][data-theme='night'] .paper-surface { --surface-image: var(--textured-paper-night); }
+
+.paper-surface__grain, .paper-surface__dots, .paper-wear {
+  position: absolute;
+  inset: 0;
+}
+
+.paper-surface__grain {
+  background-image: var(--surface-image);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.paper-surface__dots {
+  background: radial-gradient(circle at 15px 15px, rgb(103 94 74 / 0.075) 0 0.6px, transparent 0.9px) 0 0 / 30px 30px;
+}
+html[data-theme='night'] .paper-surface__dots { opacity: 0.35; }
+.paper-wear[hidden] { display: none; }
+.paper-wear__edge {
+  position: absolute;
+  top: 54%;
+  width: clamp(10px, calc((100vw - 900px) / 2), 120px);
+  height: 180px;
+  overflow: visible;
+  opacity: var(--wear-visibility, 0);
+  transition: opacity 450ms ease;
+}
+.paper-wear__edge--left { left: 0; }
+.paper-wear__edge--right { right: 0; top: 55.7%; transform: scaleX(-1); }
+.paper-wear__crease { fill: none; stroke: var(--tear-shadow); stroke-width: 3; opacity: 0.14; filter: blur(2.1px); }
+.paper-wear__ridge { fill: none; stroke: var(--fibre); stroke-width: 1.6; opacity: 0.62; }
+.paper-wear__scuff { stroke: var(--tear-shadow); stroke-width: 0.4; fill: none; opacity: 0.18; }
+.paper-wear__tear { fill: var(--tear-depth); opacity: 0.72; }
+.paper-wear__lip { fill: none; stroke: var(--fibre); stroke-width: 1.5; opacity: 0.9; }
+.paper-wear__fibre { fill: none; stroke: var(--fibre); stroke-width: 0.65; stroke-linecap: round; opacity: 0.8; }
+.paper-wear__fibre-shadow { fill: none; stroke: var(--tear-shadow); stroke-width: 0.55; opacity: 0.3; }
+@media (prefers-reduced-motion: reduce) { .paper-wear__edge { transition: none; } }
+@media print, (forced-colors: active) { .paper-surface { display: none; } }

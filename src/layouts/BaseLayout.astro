@@ -1,9 +1,19 @@
 ---
 import '../styles/global.css';
+import '../styles/typefaces.css';
+import '../styles/newspaper.css';
+import '../styles/page-turn.css';
+import { ClientRouter } from 'astro:transitions';
+import ConstellationField from '../components/ConstellationField.astro';
+import PrintTexture from '../components/PrintTexture.astro';
+import PaperSurface from '../components/PaperSurface.astro';
+import readingFont from '../assets/fonts/caslon-400.woff2?url';
+import headingFont from '../assets/fonts/caslon-700.woff2?url';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { buildPath } from '../lib/urls';
 import { siteMeta } from '../data/site';
+import { appearanceKey, preferenceDefaults, typefaces } from '../data/typefaces';
 
 interface Props {
   title?: string;
@@ -16,106 +26,73 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="paper" data-paper="soft-folds" data-typeface="default" data-page={Astro.url.pathname === buildPath() ? 'home' : 'inner'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f6f7" />
+    <meta name="theme-color" content="#f5f1e7" />
     <meta name="color-scheme" content="light dark" />
     <title>{pageTitle}</title>
     {canonical && <link rel="canonical" href={canonical.href} />}
     <link rel="icon" type="image/svg+xml" href={buildPath('favicon.svg')} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={readingFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <script is:inline>
       (() => {
-        const key = 'portfolio-theme';
-        const root = document.documentElement;
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        const themeColor = {
-          light: '#f4f3f8',
-          dark: '#090b12',
-        };
-
-        const getPreferredTheme = () => {
-          const stored = localStorage.getItem(key);
-          if (stored === 'light' || stored === 'dark') {
-            return stored;
+        document.documentElement.dataset.clientReady = 'true';
+        try {
+          const display = localStorage.getItem('portfolio-forecast-display');
+          if (['amber', 'phosphor'].includes(display)) document.documentElement.dataset.forecastDisplay = display;
+          if (localStorage.getItem('portfolio-theme') === 'night') {
+            document.documentElement.dataset.theme = 'night';
           }
-
-          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        };
-
-        const applyTheme = (theme) => {
-          root.dataset.theme = theme;
-          root.style.colorScheme = theme;
-          metaTheme?.setAttribute('content', themeColor[theme] || themeColor.light);
-        };
-
-        const initialTheme = getPreferredTheme();
-        applyTheme(initialTheme);
-
-        window.__portfolioTheme = {
-          get: () => root.dataset.theme || getPreferredTheme(),
-          set: (theme) => {
-            applyTheme(theme);
-            localStorage.setItem(key, theme);
-            window.dispatchEvent(new CustomEvent('portfolio-theme-change', { detail: { theme } }));
-          },
-        };
+          const paper = localStorage.getItem('portfolio-paper');
+          if (['soft-folds', 'newsprint', 'textured-paper'].includes(paper)) {
+            document.documentElement.dataset.paper = paper;
+          }
+        } catch {
+          // The paper theme also works when storage is unavailable.
+        }
       })();
     </script>
+    <script is:inline define:vars={{ appearanceKey, preferenceDefaults, fontIds: typefaces.map(face => face.id) }}>
+      (() => {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(appearanceKey) || '{}') || {}; } catch {}
+        const choices = { typeface: fontIds, pencil: ['2H', 'HB', '2B', '4B'], pressure: ['light', 'normal', 'firm'] };
+        for (const [key, fallback] of Object.entries(preferenceDefaults)) {
+          const value = typeof fallback === 'boolean' ? (typeof saved[key] === 'boolean' ? saved[key] : fallback) : (choices[key]?.includes(saved[key]) ? saved[key] : fallback);
+          document.documentElement.dataset[key] = String(value);
+        }
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
     <slot name="head" />
   </head>
   <body>
+    <PaperSurface />
+    <PrintTexture />
+    <ConstellationField />
     <a class="skip-link" href="#content">Skip to content</a>
-    <div class="site-shell">
+    <button class="print-skip" type="button" data-print-skip hidden>Show all text</button>
+    <div class="page-frame">
       <SiteHeader />
-      <main id="content" class="site-main">
-        <slot />
-      </main>
-      <SiteFooter />
+      <div class="content-layer" data-content-layer>
+        <main id="content" class="site-main" tabindex="-1">
+          <slot />
+        </main>
+        <SiteFooter />
+      </div>
     </div>
-    <script is:inline>
-      (() => {
-        const syncThemeControls = () => {
-          const currentTheme = window.__portfolioTheme?.get?.() || 'light';
-          const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-          document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-            button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
-          });
-
-          document.querySelectorAll('[data-theme-label]').forEach((label) => {
-            label.textContent = nextTheme === 'dark' ? 'Dark mode' : 'Light mode';
-          });
-        };
-
-        const bindThemeControls = () => {
-          document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-            if (button.dataset.boundThemeToggle === 'true') {
-              return;
-            }
-
-            button.dataset.boundThemeToggle = 'true';
-            button.addEventListener('click', () => {
-              const currentTheme = window.__portfolioTheme?.get?.() || 'light';
-              const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-              window.__portfolioTheme?.set?.(nextTheme);
-              syncThemeControls();
-            });
-          });
-        };
-
-        bindThemeControls();
-        syncThemeControls();
-        window.addEventListener('portfolio-theme-change', syncThemeControls);
-      })();
+    <script>
+      import '../lib/page-shell';
+      import '../lib/pencil-controls';
+      import '../lib/paper-controls';
+      import '../lib/weather-client';
+      import '../lib/appearance';
+      import '../lib/graphite-rules';
+      import '../lib/print-intro';
     </script>
   </body>
 </html>

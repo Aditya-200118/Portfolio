@@ -1,0 +1,18 @@
+.turn-reverse { position: fixed; inset: 0; z-index: -1; pointer-events: none; view-transition-name: paper-reverse; background-color: var(--paper); background-size: cover; background-position: center; contain: strict; }
+.turn-reverse .paper-wear { --fibre: var(--paper); --tear-shadow: var(--ink-soft); --tear-depth: var(--line-strong); }
+.turn-reverse .paper-wear__ridge { transform: translateY(-1.1px); }
+.turn-stains { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .75; }
+.constellation-field { view-transition-name: ambient-sky; }
+::view-transition-group(ambient-sky) { animation: none; z-index: 4; }
+::view-transition-old(ambient-sky) { display: none; }
+::view-transition-new(ambient-sky) { animation: none; mix-blend-mode: normal; }
+::view-transition { pointer-events: none; overflow: clip; }
+::view-transition-group(root) { animation: none; z-index: 1; }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 2; }
+::view-transition-new(root) { z-index: 1; }
+::view-transition-group(paper-reverse) { animation: none; z-index: 3; filter: drop-shadow(4px 8px 12px rgb(0 0 0 / .16)); }
+::view-transition-new(paper-reverse) { animation: none; transform-origin: 0 0; backface-visibility: visible; }
+::view-transition-old(paper-reverse) { display: none; }
+@media print { .turn-reverse { display: none; } }
