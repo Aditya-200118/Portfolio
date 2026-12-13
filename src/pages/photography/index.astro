@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EmptyState from '../../components/EmptyState.astro';
 import PageHero from '../../components/PageHero.astro';
 import { buildPath } from '../../lib/urls';
 
@@ -13,13 +12,11 @@ const entries = (await getCollection('photography'))
 <BaseLayout title="Photography">
   <PageHero
     eyebrow="Photography"
-    title="Photographs, grouped as small visual essays."
-    description="A separate space for images and the observations that belong with them."
+    title="Photography."
+    description="Places, details, and changing light."
   />
 
-  {entries.length === 0 ? (
-    <EmptyState title="No public sets yet." body="Photography remains separate from the project archive and technical notes." />
-  ) : (
+  {entries.length > 0 && (
     <div class="project-list">
       {entries.map((entry) => (
         <article class="photo-row">

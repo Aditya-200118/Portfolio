@@ -14,7 +14,7 @@ const projects = sortProjects(await getCollection('projects')).filter((entry) =>
   <section class="home-hero">
     <div>
       <p class="kicker">{siteMeta.location}</p>
-      <h1 class="home-title">Research, engineering, and careful experiments.</h1>
+      <h1 class="home-title">Machine learning research and engineering.</h1>
       <p class="home-intro">{intro}</p>
       <div class="home-links">
         <a href={buildPath('about/')}>About me</a>
@@ -22,9 +22,9 @@ const projects = sortProjects(await getCollection('projects')).filter((entry) =>
         <a href={buildPath('contact/')}>Get in touch</a>
       </div>
     </div>
-    <aside class="home-note" aria-label="Areas of work">
-      <p><strong>Areas</strong></p>
-      <p>Past work includes zeroth-order optimization, computer vision, experiment automation, and model evaluation.</p>
+    <aside class="home-note" aria-label="Current focus">
+      <p><strong>Focus</strong></p>
+      <p>Optimization<br />Computer vision<br />ML systems</p>
     </aside>
   </section>
 

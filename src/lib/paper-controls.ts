@@ -85,19 +85,13 @@ function closePanel(restoreFocus = false) {
   trigger?.setAttribute('aria-expanded', 'false');
   if (restoreFocus) trigger?.focus({ preventScroll: true });
 }
-function fitPanel() {
-  if (!panel || panel.hidden) return;
-  panel.style.maxHeight = `${Math.min(760, Math.max(100, innerHeight - Math.max(12, panel.getBoundingClientRect().top) - 12))}px`;
-}
 
 trigger?.addEventListener('click', () => {
   if (!panel) return;
   panel.hidden = !panel.hidden;
   trigger.setAttribute('aria-expanded', String(!panel.hidden));
   if (status) status.textContent = '';
-  fitPanel();
 });
-document.querySelector('[data-appearance-close]')?.addEventListener('click', () => closePanel(true));
 document.addEventListener('pointerdown', (event) => {
   if (event.target instanceof Node && !controls?.contains(event.target)) closePanel();
 });
@@ -168,7 +162,6 @@ document.addEventListener('astro:page-load', () => {
 
 if (controls) controls.hidden = false;
 window.addEventListener('resize', positionWear, { passive: true });
-window.addEventListener('resize', fitPanel, { passive: true });
 syncSelection();
 renderWear();
 saveWear();

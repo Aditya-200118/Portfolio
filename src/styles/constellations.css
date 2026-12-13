@@ -1,9 +1,3 @@
-@property --sky-alpha {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 1;
-}
-
 .constellation-field {
   --sky-edge: max(0px, calc((100% - var(--frame)) / 2 - 24px));
   position: fixed;
@@ -18,8 +12,6 @@
     transparent calc(var(--sky-edge) + 7vw) calc(100% - var(--sky-edge) - 7vw),
     #000 calc(100% - var(--sky-edge)) 100%);
 }
-
-html[data-client-ready] .constellation-field:not([data-running]) { visibility: hidden; }
 
 .constellation {
   position: absolute;

@@ -1,8 +1,5 @@
 ---
 import '../styles/global.css';
-import '../styles/typefaces.css';
-import '../styles/newspaper.css';
-import '../styles/page-turn.css';
 import { ClientRouter } from 'astro:transitions';
 import ConstellationField from '../components/ConstellationField.astro';
 import PrintTexture from '../components/PrintTexture.astro';
@@ -13,7 +10,6 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { buildPath } from '../lib/urls';
 import { siteMeta } from '../data/site';
-import { appearanceKey, preferenceDefaults, typefaces } from '../data/typefaces';
 
 interface Props {
   title?: string;
@@ -26,7 +22,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
 ---
 
 <!doctype html>
-<html lang="en" data-theme="paper" data-paper="soft-folds" data-typeface="default" data-page={Astro.url.pathname === buildPath() ? 'home' : 'inner'}>
+<html lang="en" data-theme="paper" data-paper="soft-folds" transition:name="root" transition:animate="none">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,10 +36,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <script is:inline>
       (() => {
-        document.documentElement.dataset.clientReady = 'true';
         try {
-          const display = localStorage.getItem('portfolio-forecast-display');
-          if (['amber', 'phosphor'].includes(display)) document.documentElement.dataset.forecastDisplay = display;
           if (localStorage.getItem('portfolio-theme') === 'night') {
             document.documentElement.dataset.theme = 'night';
           }
@@ -56,17 +49,6 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
         }
       })();
     </script>
-    <script is:inline define:vars={{ appearanceKey, preferenceDefaults, fontIds: typefaces.map(face => face.id) }}>
-      (() => {
-        let saved = {};
-        try { saved = JSON.parse(localStorage.getItem(appearanceKey) || '{}') || {}; } catch {}
-        const choices = { typeface: fontIds, pencil: ['2H', 'HB', '2B', '4B'], pressure: ['light', 'normal', 'firm'] };
-        for (const [key, fallback] of Object.entries(preferenceDefaults)) {
-          const value = typeof fallback === 'boolean' ? (typeof saved[key] === 'boolean' ? saved[key] : fallback) : (choices[key]?.includes(saved[key]) ? saved[key] : fallback);
-          document.documentElement.dataset[key] = String(value);
-        }
-      })();
-    </script>
     <ClientRouter fallback="swap" />
     <slot name="head" />
   </head>
@@ -75,7 +57,6 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <PrintTexture />
     <ConstellationField />
     <a class="skip-link" href="#content">Skip to content</a>
-    <button class="print-skip" type="button" data-print-skip hidden>Show all text</button>
     <div class="page-frame">
       <SiteHeader />
       <div class="content-layer" data-content-layer>
@@ -89,10 +70,6 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
       import '../lib/page-shell';
       import '../lib/pencil-controls';
       import '../lib/paper-controls';
-      import '../lib/weather-client';
-      import '../lib/appearance';
-      import '../lib/graphite-rules';
-      import '../lib/print-intro';
     </script>
   </body>
 </html>

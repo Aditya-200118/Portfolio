@@ -1,13 +1,11 @@
 import { handDrawnOval } from './pencil-geometry';
 import { prepareMaterial, selectedPaper } from './paper-material-loader';
-import type { TransitionBeforePreparationEvent } from 'astro:transitions/client';
 
 type Theme = 'paper' | 'night';
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const activeMarks = new WeakMap<HTMLElement, Animation[]>();
-const drawnMarks = new WeakMap<HTMLElement, Promise<void>>();
 const paperColours: Record<Theme, string> = { paper: '#f5f1e7', night: '#0f1519' };
 let changingTheme = false;
 
@@ -27,7 +25,7 @@ async function pencilFeedback(control: HTMLElement, onDrawn: () => void | Promis
   control.removeAttribute('data-pencil-impressed');
   const mark = control.querySelector<SVGSVGElement>('.pencil-mark');
   const lines = Array.from(control.querySelectorAll<SVGPathElement>('[data-pencil-line]'));
-  if (!mark || !lines.length || reducedMotion.matches || root.dataset.effects === 'false') {
+  if (!mark || !lines.length || reducedMotion.matches) {
     activeMarks.delete(control);
     control.removeAttribute('data-pencil-drawing');
     control.style.removeProperty('--pencil-ink');
@@ -53,9 +51,8 @@ async function pencilFeedback(control: HTMLElement, onDrawn: () => void | Promis
   }));
   activeMarks.set(control, animations);
 
-  const drawn = Promise.all(animations.map((animation) => animation.finished.catch(() => {}))).then(() => {});
-  drawnMarks.set(control, drawn);
-  await drawn;
+  // Finish the drawing before changing the theme; navigation never waits on it.
+  await Promise.all(animations.map((animation) => animation.finished.catch(() => {})));
   if (activeMarks.get(control) !== animations) return;
   await onDrawn();
   if (activeMarks.get(control) !== animations) return;
@@ -83,32 +80,17 @@ document.addEventListener('click', (event) => {
   if (control.matches('[data-theme-toggle]')) {
     if (changingTheme) return;
     changingTheme = true;
-    control.setAttribute('aria-busy', 'true');
     const next: Theme = root.dataset.theme === 'night' ? 'paper' : 'night';
-    let requestedPaper = selectedPaper();
-    let textureReady = prepareMaterial(requestedPaper, next);
-    void pencilFeedback(control, async () => {
-      let ready = await textureReady;
-      while (ready && requestedPaper !== selectedPaper()) {
-        requestedPaper = selectedPaper();
-        textureReady = prepareMaterial(requestedPaper, next);
-        ready = await textureReady;
-      }
-      if (!ready) {
-        control.removeAttribute('aria-busy');
-        changingTheme = false;
-        return;
-      }
-      root.dataset.theme = next;
-      syncTheme();
-      try {
-        localStorage.setItem('portfolio-theme', next);
-      } catch {
-        // The current document still works without persistent storage.
-      }
-      control.removeAttribute('aria-busy');
-      changingTheme = false;
-    }, paperColours[next]);
+    root.dataset.theme = next;
+    syncTheme();
+    try {
+      localStorage.setItem('portfolio-theme', next);
+    } catch {
+      // The current document still works without persistent storage.
+    }
+    changingTheme = false;
+    void prepareMaterial(selectedPaper(), next);
+    void pencilFeedback(control, () => {}, paperColours[next]);
     return;
   }
 
@@ -116,41 +98,6 @@ document.addEventListener('click', (event) => {
   if (event.target instanceof HTMLInputElement && event.target.type === 'radio' && !event.target.checked) return;
   if (activeMarks.has(control)) return;
   void pencilFeedback(control);
-});
-
-// Fetch the destination concurrently, but do not capture the departing sheet
-// until its pencil stroke is complete. History, hashes and modified clicks bypass it.
-document.addEventListener('astro:before-preparation', (event: TransitionBeforePreparationEvent) => {
-  const control = event.sourceElement?.closest<HTMLElement>('a[data-pencil-control]');
-  if (!control || event.navigationType === 'traverse' || event.from.pathname === event.to.pathname
-      || reducedMotion.matches || root.dataset.effects === 'false') return;
-  if (!activeMarks.has(control)) void pencilFeedback(control);
-  const drawn = drawnMarks.get(control);
-  if (!drawn) return;
-  const loader = event.loader;
-  event.loader = async () => {
-    const waiting = new Promise<void>(resolve => {
-      const finish = () => {
-        event.signal.removeEventListener('abort', finish);
-        document.removeEventListener('visibilitychange', skip);
-        document.removeEventListener('appearance:change', skip);
-        reducedMotion.removeEventListener('change', skip);
-        resolve();
-      };
-      const skip = () => {
-        if (document.hidden || reducedMotion.matches || root.dataset.effects === 'false') {
-          activeMarks.get(control)?.forEach(animation => animation.finish()); finish();
-        }
-      };
-      event.signal.addEventListener('abort', finish, { once: true });
-      document.addEventListener('visibilitychange', skip);
-      document.addEventListener('appearance:change', skip);
-      reducedMotion.addEventListener('change', skip);
-      void drawn.then(finish);
-      if (event.signal.aborted) finish(); else skip();
-    });
-    await Promise.all([loader(), waiting]);
-  };
 });
 
 document.addEventListener('astro:after-swap', syncTheme);

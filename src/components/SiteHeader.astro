@@ -3,7 +3,6 @@ import { navigation, siteMeta } from '../data/site';
 import { buildPath } from '../lib/urls';
 import PencilMark from './PencilMark.astro';
 import PaperControls from './PaperControls.astro';
-import WeatherStrip from './WeatherStrip.astro';
 import '../styles/pencil-controls.css';
 
 const currentPath = Astro.url.pathname;
@@ -18,6 +17,7 @@ function isActive(path: string) {
 <header class="site-header" data-masthead>
   <div class="identity-row">
     <a class="site-mark" href={homePath} aria-label={`${siteMeta.title}, home`}>{siteMeta.title}</a>
+    <p>{siteMeta.roleLine}</p>
     <div class="surface-controls">
     <PaperControls />
     <button class="theme-switch pencil-control" type="button" data-theme-toggle data-pencil-control aria-label="Use night theme">
@@ -26,12 +26,6 @@ function isActive(path: string) {
     </button>
     </div>
   </div>
-  <button class="weather-today pencil-control" type="button" data-weather-today data-pencil-control aria-label="Today's weather and location settings" aria-expanded="false" aria-controls="weather-location-panel">
-    <span class="today-date" data-today-date>Today</span>
-    <span class="today-reading"><span data-today-icon></span><strong data-today-temperature>--</strong><span data-today-condition>Set location</span></span>
-    <span class="today-place" data-today-place>Local weather</span>
-    <PencilMark />
-  </button>
   <nav class="site-nav" aria-label="Primary">
     <a class="pencil-control" data-pencil-control href={homePath} aria-current={currentPath === homePath ? 'page' : undefined}>
       <span>Home</span>
@@ -44,5 +38,4 @@ function isActive(path: string) {
       </a>
     ))}
   </nav>
-  <WeatherStrip />
 </header>
